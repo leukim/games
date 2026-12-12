@@ -35,7 +35,8 @@
   };
 
   const raw = window.GEOGAME_RENDA;
-  if (!raw || !Array.isArray(raw.sections) || raw.sections.length < 2) {
+  const mapData=window.GEOGAME_BARRIS;
+  if (!raw || !Array.isArray(raw.sections) || raw.sections.length < 2 || !mapData?.barris || !mapData?.districtes) {
     document.body.innerHTML='<p style="padding:40px;font-family:system-ui;color:#f7f2e8">No renda data found. Run <code>node scripts/build-renda.mjs</code>.</p>';
     throw new Error("GEOGAME_RENDA missing");
   }
@@ -47,6 +48,7 @@
     refName:$("#reference-name"),refIncome:$("#reference-income"),nextName:$("#next-name"),nextIncome:$("#next-income"),higher:$("#higher-btn"),lower:$("#lower-btn"),
     feedback:$("#feedback"),feedbackKicker:$("#feedback-kicker"),feedbackText:$("#feedback-text"),next:$("#next-btn"),resultsTitle:$("#results-title"),resultsMessage:$("#results-message"),
     resultScore:$("#result-score"),resultRecord:$("#result-record"),resultsSource:$("#results-source"),toast:$("#toast")};
+  let sectionLayer;
 
   function t(k,p){let v=I18N[state.lang]?.[k]??I18N.ca[k]??k;if(p)for(const[n,x]of Object.entries(p))v=v.split(`{${n}}`).join(String(x));return v}
   function read(k){try{return localStorage.getItem(k)}catch{return null}}
@@ -57,15 +59,21 @@
   function svg(tag,attrs={}){const el=document.createElementNS(SVG_NS,tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,String(v));return el}
 
   function buildMap(){
-    dom.map.setAttribute("viewBox",`0 0 ${raw.width} ${raw.height}`);
-    const base=svg("g");
-    for(const s of sections)base.appendChild(svg("path",{d:s.path,class:"section-path","data-id":s.id}));
-    dom.map.replaceChildren(base);
+    dom.map.setAttribute("viewBox",`0 0 ${mapData.width} ${mapData.height}`);
+    const neighbourhoodLayer=svg("g",{class:"neighbourhood-layer"});
+    for(const neighbourhood of mapData.barris){
+      neighbourhoodLayer.appendChild(svg("path",{d:neighbourhood.path,class:"neighbourhood-path"}));
+    }
+    const districtLayer=svg("g",{class:"district-layer"});
+    for(const district of mapData.districtes){
+      districtLayer.appendChild(svg("path",{d:district.path,class:"district-path"}));
+    }
+    sectionLayer=svg("g",{class:"active-sections-layer","aria-label":"Seccions en comparació"});
+    dom.map.replaceChildren(neighbourhoodLayer,districtLayer,sectionLayer);
   }
-  function clearMap(){dom.map.querySelectorAll(".section-path").forEach(p=>p.classList.remove("is-reference","is-next","is-wrong"));dom.map.querySelectorAll(".section-label").forEach(l=>l.remove())}
+  function clearMap(){sectionLayer.replaceChildren()}
   function highlight(section,kind){
-    const p=dom.map.querySelector(`[data-id="${section.id}"]`);
-    if(p)p.classList.add(kind);
+    sectionLayer.appendChild(svg("path",{d:section.path,class:`section-path ${kind}`,"data-id":section.id}));
   }
   function showPair(){
     clearMap();highlight(state.reference,"is-reference");highlight(state.next,"is-next");
@@ -86,6 +94,7 @@
     state.advanceTimer=null;
     state.score=0;state.answered=false;state.ended=false;state.reference=randomItem();state.next=randomItem(state.reference);
     dom.next.dataset.action="continue";
+    dom.higher.disabled=dom.lower.disabled=false;
     dom.score.textContent="0";dom.streak.textContent="0";dom.start.hidden=true;dom.results.hidden=true;dom.game.hidden=false;dom.feedback.hidden=true;
     showPair();
   }
@@ -105,7 +114,7 @@
       const answerText=higher?t("higher"):t("lower");
       dom.feedbackText.innerHTML=t("wrongText",{income:money(state.next.income),answer:answerText});
       dom.next.querySelector("span").textContent=t("seeResults");dom.next.hidden=false;dom.next.dataset.action="results";dom.ended=true;
-      dom.map.querySelector(`[data-id="${state.next.id}"]`)?.classList.add("is-wrong");
+      sectionLayer.querySelector(`[data-id="${state.next.id}"]`)?.classList.add("is-wrong");
       if(state.score>state.record){state.record=state.score;write(STORAGE_RECORD,state.record)}
     }
     dom.feedback.hidden=false;
