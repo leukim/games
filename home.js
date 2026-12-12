@@ -22,9 +22,13 @@
         "Dos noms de Barcelona, una pregunta: quin té l'edat mitjana més alta? Deu rondes per demostrar el teu instint.",
       trobaBarriDesc:
         "Et diem el nom d'un barri i l'has de situar al mapa. Cinc rondes i tres intents per encertar-lo.",
+      rutaMetroDesc:
+        "Reps una estació d'origen i una de destí. Anomena les parades del recorregut sense passar de 5 errors.",
       barriStats: "73 barris · 10 districtes",
       tagNeighbourhoods: "73 barris",
       tagDistricts: "10 districtes",
+      tagMetro: "Xarxa de metro",
+      tagMaxErrors: "Màx. 5 errors",
       tagNames: "Noms i edats",
       tagRounds: "10 rondes",
       barriRounds: "5 rondes",
@@ -34,6 +38,8 @@
       soonText: "Estem preparant nous reptes amb les dades de la ciutat. Torna-hi aviat.",
       names: "noms",
       people: "persones",
+      stations: "estacions",
+      lines: "línies",
       footer: "Fet a Barcelona · Dades obertes",
     },
     en: {
@@ -49,9 +55,13 @@
         "Two Barcelona names, one question: which one has the higher average age? Ten rounds to prove your instinct.",
       trobaBarriDesc:
         "We name a Barcelona neighbourhood and you place it on the map. Five rounds and three attempts per neighbourhood.",
+      rutaMetroDesc:
+        "Get an origin and destination station. Name the stops along the route without making 5 mistakes.",
       barriStats: "73 neighbourhoods · 10 districts",
       tagNeighbourhoods: "73 neighbourhoods",
       tagDistricts: "10 districts",
+      tagMetro: "Metro network",
+      tagMaxErrors: "Max 5 errors",
       tagNames: "Names & ages",
       tagRounds: "10 rounds",
       barriRounds: "5 rounds",
@@ -61,6 +71,8 @@
       soonText: "We're working on new challenges with the city's data. Check back soon.",
       names: "names",
       people: "people",
+      stations: "stations",
+      lines: "lines",
       footer: "Made in Barcelona · Open data",
     },
   };
@@ -68,7 +80,9 @@
   const state = { lang: "ca" };
   const langButtons = [...document.querySelectorAll(".lang-btn")];
   const statsElement = document.querySelector("#mesgran-stats");
+  const metroStatsElement = document.querySelector("#metro-stats");
   const rawData = window.GEOGAME_DATA;
+  const metroData = window.GEOGAME_METRO;
 
   const locale = () => (state.lang === "ca" ? "ca-ES" : "en-GB");
 
@@ -113,15 +127,22 @@
   }
 
   function renderStats() {
-    if (!statsElement) return;
-
-    if (!rawData || !Array.isArray(rawData.names) || rawData.names.length === 0) {
-      statsElement.hidden = true;
-      return;
+    if (statsElement) {
+      if (!rawData || !Array.isArray(rawData.names) || rawData.names.length === 0) {
+        statsElement.hidden = true;
+      } else {
+        const totalPeople = rawData.names.reduce((sum, entry) => sum + entry[2], 0);
+        statsElement.textContent = `${formatCount(rawData.names.length)} ${t("names")} · ${formatCount(totalPeople, true)} ${t("people")}`;
+      }
     }
 
-    const totalPeople = rawData.names.reduce((sum, entry) => sum + entry[2], 0);
-    statsElement.textContent = `${formatCount(rawData.names.length)} ${t("names")} · ${formatCount(totalPeople, true)} ${t("people")}`;
+    if (metroStatsElement) {
+      if (!metroData || !Array.isArray(metroData.stations) || !Array.isArray(metroData.lines)) {
+        metroStatsElement.hidden = true;
+      } else {
+        metroStatsElement.textContent = `${formatCount(metroData.stations.length)} ${t("stations")} · ${formatCount(metroData.lines.length)} ${t("lines")}`;
+      }
+    }
   }
 
   function setLanguage(lang, persist = true) {

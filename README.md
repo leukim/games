@@ -5,7 +5,9 @@ A tiny static collection of games built on Barcelona open data. The first one is
 rounds, streaks, a personal record and a Catalan/English interface. The second
 is **Troba el Barri**: we name a neighbourhood and you click it on a map of the
 city's 73 neighbourhoods and 10 districts. Five rounds, three attempts per
-neighbourhood and more points the fewer attempts you need.
+neighbourhood and more points the fewer attempts you need. The third is
+**Ruta Metro**: get an origin and destination metro station and name the stops
+along the way without making 5 mistakes.
 
 ## Play it
 
@@ -18,8 +20,9 @@ python3 -m http.server 8000
 ```
 
 The homepage links to each game. Més Gran lives at
-[`games/mes-gran/index.html`](games/mes-gran/index.html) and Troba el Barri at
-[`games/troba-el-barri/index.html`](games/troba-el-barri/index.html).
+[`games/mes-gran/index.html`](games/mes-gran/index.html), Troba el Barri at
+[`games/troba-el-barri/index.html`](games/troba-el-barri/index.html) and Ruta
+Metro at [`games/ruta-metro/index.html`](games/ruta-metro/index.html).
 
 ## Project layout
 
@@ -37,13 +40,20 @@ games/
     index.html              Game markup
     game.css                Map game styles
     app.js                  Map rendering, game logic, i18n and scoring
+  ruta-metro/
+    index.html              Game markup
+    game.css                Metro route game styles
+    app.js                  Network routing, progressive map, i18n and scoring
 data.js                     Generated name/age/people data (shared)
 barris.js                   Generated neighbourhood/district map paths (shared)
+metro.js                    Generated metro lines, stations and edges (shared)
 data/noms_edat_freq.csv     Source dataset for Més Gran
 data/BarcelonaCiutat_Barris.json       Neighbourhood boundaries
 data/BarcelonaCiutat_Districtes.json   District boundaries
+data/metro/                 Source datasets for Ruta Metro (TMB lines & stations)
 scripts/build-data.mjs      CSV → data.js generator
 scripts/build-barris.mjs    Boundary GeoJSON → barris.js generator
+scripts/build-metro.mjs     Metro GeoJSON → metro.js generator
 favicon.svg                 Site icon
 ```
 
@@ -59,8 +69,8 @@ favicon.svg                 Site icon
 
 Language choice is stored under the shared `geogame.lang` key, so it carries
 across the homepage and every game. Each game can keep its own storage keys for
-scores (Més Gran uses `mesgran.record` and Troba el Barri uses
-`trobabarri.record`).
+scores (Més Gran uses `mesgran.record`, Troba el Barri uses `trobabarri.record`
+and Ruta Metro uses `rutametro.record`).
 
 ## How Més Gran works
 
@@ -89,6 +99,20 @@ scores (Més Gran uses `mesgran.record` and Troba el Barri uses
   `trobabarri.record`.
 - Map areas are focusable: use `Tab`, then `Enter` or `Space` to pick one.
   `Enter` advances after an answer and `R` replays on the results screen.
+
+## How Ruta Metro works
+
+- Built from the 10 Barcelona Metro lines (`L1`–`L11`) and 138 metro stations in
+  [`data/metro/linies_metro.json`](data/metro/linies_metro.json) and
+  [`data/metro/estacions_metro.json`](data/metro/estacions_metro.json).
+- Each game picks an origin and destination pair 4–8 stops apart and shows their
+  lines.
+- Type the stations you pass through step by step (with accent-insensitive
+  matching and an autocomplete list). Both shortest-stop routes and
+  fewest-transfer routes are accepted.
+- You can make up to 5 errors (wrong direction or skipped stop) before losing
+  the game; when lost, the remaining optimal route is revealed on the map.
+- The best win streak is stored in `localStorage` under `rutametro.record`.
 
 ## Data
 

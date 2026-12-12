@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1324" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Ruta Metro: rep una estació d'origen i una de destí i anomena les parades del trajecte en metro per Barcelona. Màxim 5 errors."
+    />
+    <meta property="og:title" content="Ruta Metro · El joc del metro de Barcelona" />
+    <meta
+      property="og:description"
+      content="Dues estacions del metro de Barcelona. Anomena les parades del recorregut sense passar de 5 errors."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ca_ES" />
+    <title>Ruta Metro · El joc del metro de Barcelona</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="stylesheet" href="game.css" />
+    <script src="../../metro.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="glow glow-a"></div>
+      <div class="glow glow-b"></div>
+      <div class="glow glow-c"></div>
+      <div class="bg-grid"></div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GeoGame">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="presentation">
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#brandGradient)" />
+            <path d="M10 20.5 16 13l6 7.5" fill="none" stroke="#0b1324" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="brandGradient" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff8a66" />
+                <stop offset="1" stop-color="#f5c451" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">Geo<span>Game</span></span>
+      </a>
+
+      <div class="header-actions">
+        <a class="header-link" href="../../index.html">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="allGames">Jocs</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="ca">CA</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <!-- START -->
+      <section class="screen screen-start" id="screen-start" aria-labelledby="start-title">
+        <div class="start-hero">
+          <p class="eyebrow" data-i18n="eyebrow">Dades obertes · Barcelona</p>
+          <h1 class="display-title" id="start-title">
+            <span class="display-lead" data-i18n="titleLead">Ruta</span>
+            <span class="display-accent" data-i18n="titleAccent">metro</span>
+          </h1>
+          <p class="tagline" data-i18n="tagline">
+            Dues estacions. Un trajecte: anomena les parades per anar d'una a l'altra.
+          </p>
+          <p class="intro" data-i18n="intro">
+            Reps una estació d'origen i una de destí de la xarxa de metro de Barcelona. Ves nomenant
+            les estacions per on passes en el camí. Tens un màxim de 5 errors abans de perdre la partida.
+          </p>
+
+          <div class="start-actions">
+            <button class="btn btn-primary" id="play-btn" type="button">
+              <span data-i18n="play">Comença a jugar</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <p class="keyboard-hint" data-i18n="keyboardHint">
+              Consell: escriu el nom d'una estació i prem Enter o tria-la de la llista.
+            </p>
+          </div>
+
+          <dl class="stat-strip">
+            <div class="stat">
+              <dt data-i18n="statStations">Estacions</dt>
+              <dd id="stat-stations">—</dd>
+            </div>
+            <div class="stat">
+              <dt data-i18n="statLines">Línies</dt>
+              <dd id="stat-lines">—</dd>
+            </div>
+            <div class="stat">
+              <dt data-i18n="statErrors">Errors màx.</dt>
+              <dd id="stat-errors">5</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="how">
+          <h2 class="section-title" data-i18n="howTitle">Com funciona</h2>
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-icon" aria-hidden="true">01</span>
+              <h3 data-i18n="how1Title">Llegeix el trajecte</h3>
+              <p data-i18n="how1Text">Et donem una estació d'origen i una de destí amb les seves línies.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-icon" aria-hidden="true">02</span>
+              <h3 data-i18n="how2Title">Anomena les parades</h3>
+              <p data-i18n="how2Text">Escriu una a una les estacions que trobes pel camí fins arribar al destí.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-icon" aria-hidden="true">03</span>
+              <h3 data-i18n="how3Title">No facis 5 errors</h3>
+              <p data-i18n="how3Text">Si et saltes una parada o vas en mala direcció sumes un error. Amb 5 perds.</p>
+            </article>
+          </div>
+        </div>
+
+        <details class="method">
+          <summary data-i18n="methodSummary">Com es construeix la xarxa de metro?</summary>
+          <div class="method-body">
+            <p data-i18n="methodText">
+              Les línies i estacions provenen dels conjunts de dades obertes de TMB sobre la xarxa
+              de metro de Barcelona. L'ordre de les parades a cada línia es calcula projectant les
+              estacions sobre la geometria oficial de la línia, i s'accepten tant les rutes més curtes
+              en parades com les alternatives amb menys transbordaments.
+            </p>
+            <p class="method-source" id="method-source">—</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- GAME -->
+      <section class="screen screen-game" id="screen-game" aria-labelledby="game-question" hidden>
+        <div class="game-top">
+          <div class="round-meta">
+            <span class="round-label" data-i18n="stopsLabel">Parades</span>
+            <span class="round-count"><strong id="stops-done">0</strong><span>/</span><span id="stops-total">0</span></span>
+          </div>
+          <ol class="progress-dots" id="progress-dots" aria-hidden="true"></ol>
+          <div class="scoreboard">
+            <div class="score-item score-item-errors">
+              <span class="score-label" data-i18n="errors">Errors</span>
+              <span class="attempts" id="errors-dots" role="img" aria-label="Errors: 0 de 5">
+                <span class="attempt-dot"></span>
+                <span class="attempt-dot"></span>
+                <span class="attempt-dot"></span>
+                <span class="attempt-dot"></span>
+                <span class="attempt-dot"></span>
+              </span>
+              <strong id="errors-count">0/5</strong>
+            </div>
+            <div class="score-item score-item-streak">
+              <span class="score-label" data-i18n="streak">Ratxa</span>
+              <strong id="streak">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="trip-banner" aria-label="Trajecte">
+          <div class="trip-endpoint trip-origin">
+            <span class="endpoint-kicker" data-i18n="originLabel">Origen</span>
+            <div class="endpoint-main">
+              <strong id="origin-name">—</strong>
+              <span class="line-pills" id="origin-lines"></span>
+            </div>
+          </div>
+
+          <div class="trip-bridge">
+            <span class="trip-bridge-line" aria-hidden="true"></span>
+            <span class="trip-estimate" id="trip-estimate">—</span>
+          </div>
+
+          <div class="trip-endpoint trip-dest">
+            <span class="endpoint-kicker" data-i18n="destLabel">Destí</span>
+            <div class="endpoint-main">
+              <strong id="dest-name">—</strong>
+              <span class="line-pills" id="dest-lines"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="play-grid">
+          <div class="route-panel">
+            <div class="prompt-box">
+              <h2 class="question" id="game-question" tabindex="-1">
+                <span data-i18n="promptPrefix">Des de</span>
+                <strong id="current-name">—</strong><span data-i18n="promptSuffix">, quina és la següent estació?</span>
+              </h2>
+              <div class="current-lines-row" id="current-lines-row">
+                <span class="current-lines-label" data-i18n="availableLines">Línies aquí:</span>
+                <span class="line-pills" id="current-lines"></span>
+              </div>
+            </div>
+
+            <form class="station-form" id="station-form" autocomplete="off">
+              <div class="input-wrap">
+                <label class="sr-only" for="station-input" data-i18n="inputLabel">Nom de la següent estació</label>
+                <input
+                  id="station-input"
+                  class="station-input"
+                  type="text"
+                  placeholder="Escriu una estació..."
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="suggestions"
+                />
+                <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
+              </div>
+              <button class="btn btn-primary btn-submit" id="submit-btn" type="submit">
+                <span data-i18n="submit">Comprova</span>
+              </button>
+            </form>
+
+            <div class="step-feedback" id="step-feedback" aria-live="polite" hidden>
+              <span class="step-feedback-badge" id="step-feedback-badge">—</span>
+              <p class="step-feedback-text" id="step-feedback-text">—</p>
+            </div>
+
+            <div class="chain-wrap">
+              <div class="chain-head">
+                <h3 class="chain-title" data-i18n="routeTitle">Recorregut</h3>
+                <span class="chain-hint" id="chain-hint">—</span>
+              </div>
+              <ol class="route-chain" id="route-chain"></ol>
+            </div>
+          </div>
+
+          <div class="map-panel">
+            <button class="map-toggle" id="map-zoom-btn" type="button" data-i18n="mapViewFull">
+              Xarxa completa
+            </button>
+            <svg
+              id="map"
+              class="map-svg"
+              role="img"
+              aria-label="Mapa progressiu del metro de Barcelona"
+              preserveAspectRatio="xMidYMid meet"
+            ></svg>
+            <div class="map-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-dot legend-dot-origin"></span><span data-i18n="legendOrigin">Origen</span></span>
+              <span class="legend-item"><span class="legend-dot legend-dot-step"></span><span data-i18n="legendPassed">Parades</span></span>
+              <span class="legend-item"><span class="legend-dot legend-dot-dest"></span><span data-i18n="legendDest">Destí</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="feedback" id="feedback" aria-live="polite" aria-atomic="true" hidden>
+        <div class="feedback-inner">
+          <div class="feedback-copy">
+            <span class="feedback-kicker" id="feedback-kicker">—</span>
+            <p class="feedback-text" id="feedback-text">—</p>
+          </div>
+          <button class="btn btn-next" id="next-btn" type="button">
+            <span id="next-btn-label" data-i18n="finish">Veure resultats</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <section class="screen screen-results" id="screen-results" aria-labelledby="results-title" hidden>
+        <div class="results-card">
+          <p class="eyebrow" id="results-eyebrow" data-i18n="resultsEyebrowWin">Ruta completada</p>
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 140 140" role="img" aria-labelledby="ring-title">
+              <title id="ring-title">Puntuació</title>
+              <circle class="ring-track" cx="70" cy="70" r="58" pathLength="100" />
+              <circle class="ring-value" id="ring-value" cx="70" cy="70" r="58" pathLength="100" />
+            </svg>
+            <div class="score-ring-label">
+              <strong id="result-score">5</strong>
+              <span id="ring-total">/ 5</span>
+            </div>
+          </div>
+          <h2 class="results-title" id="results-title">—</h2>
+          <p class="results-message" id="results-message">—</p>
+          <p class="new-record" id="new-record" hidden data-i18n="newRecord">Nou rècord personal!</p>
+
+          <dl class="result-stats">
+            <div class="stat">
+              <dt data-i18n="resultStops">Parades</dt>
+              <dd id="result-stops">0</dd>
+            </div>
+            <div class="stat">
+              <dt data-i18n="resultErrors">Errors</dt>
+              <dd><span id="result-errors">0</span><span class="stat-unit">/5</span></dd>
+            </div>
+            <div class="stat">
+              <dt data-i18n="resultRecord">Millor ratxa</dt>
+              <dd id="result-record">0</dd>
+            </div>
+          </dl>
+
+          <div class="results-route" id="results-route"></div>
+
+          <div class="results-actions">
+            <button class="btn btn-primary" id="replay-btn" type="button">
+              <span data-i18n="replay">Torna a jugar</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <button class="btn btn-ghost" id="share-btn" type="button">
+              <span data-i18n="share">Comparteix</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.5l6.8 3.9M15.4 6.6L8.6 10.5M18 4a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM6 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM18 15a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          </div>
+          <p class="results-source" id="results-source">—</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-dot" aria-hidden="true"></span>
+      <span data-i18n="footer">Fet a Barcelona · Dades obertes del metro de TMB</span>
+    </footer>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
