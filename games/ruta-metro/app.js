@@ -1503,33 +1503,52 @@
     dom.confetti.replaceChildren(fragment);
   }
 
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      /* Fall through to the legacy method. */
+    }
+
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-1000px";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand("copy");
+      textarea.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
   async function shareScore() {
     const origin = stations[state.originIdx].name;
     const dest = stations[state.destIdx].name;
     const text = state.won
       ? t("shareWin", { origin, dest, stops: state.steps.length, errors: state.errors })
       : t("shareLose", { origin, dest, done: state.steps.length });
+    const shareData = { title: "Ruta Metro", text, url: window.location.href };
 
     if (navigator.share) {
       try {
-        await navigator.share({ title: "Ruta Metro", text });
+        await navigator.share(shareData);
         return;
       } catch (error) {
         if (error?.name === "AbortError") return;
       }
     }
 
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        showToast(t("shareCopied"));
-        return;
-      }
-    } catch {
-      /* Clipboard can fail outside HTTPS or without permission. */
-    }
-
-    showToast(t("shareFailed"));
+    const copied = await copyText(`${text} ${window.location.href}`);
+    showToast(t(copied ? "shareCopied" : "shareFailed"));
   }
 
   // ---------- Events ----------
