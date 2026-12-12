@@ -24,10 +24,14 @@
         "Et diem el nom d'un barri i l'has de situar al mapa. Cinc rondes i tres intents per encertar-lo.",
       rutaMetroDesc:
         "Reps una estació d'origen i una de destí. Anomena les parades del recorregut sense passar de 5 errors.",
+      rendaDesc:
+        "Compara la renda disponible de seccions censals de Barcelona i encadena encerts fins que fallis.",
       barriStats: "73 barris · 10 districtes",
       tagNeighbourhoods: "73 barris",
       tagDistricts: "10 districtes",
       tagMetro: "Xarxa de metro",
+      tagSections: "Seccions censals",
+      tagStreak: "Ratxa infinita",
       tagMaxErrors: "Màx. 5 errors",
       tagNames: "Noms i edats",
       tagRounds: "10 rondes",
@@ -57,10 +61,14 @@
         "We name a Barcelona neighbourhood and you place it on the map. Five rounds and three attempts per neighbourhood.",
       rutaMetroDesc:
         "Get an origin and destination station. Name the stops along the route without making 5 mistakes.",
+      rendaDesc:
+        "Compare disposable income across Barcelona census sections and build a streak until you miss.",
       barriStats: "73 neighbourhoods · 10 districts",
       tagNeighbourhoods: "73 neighbourhoods",
       tagDistricts: "10 districts",
       tagMetro: "Metro network",
+      tagSections: "Census sections",
+      tagStreak: "Endless streak",
       tagMaxErrors: "Max 5 errors",
       tagNames: "Names & ages",
       tagRounds: "10 rounds",
@@ -81,8 +89,10 @@
   const langButtons = [...document.querySelectorAll(".lang-btn")];
   const statsElement = document.querySelector("#mesgran-stats");
   const metroStatsElement = document.querySelector("#metro-stats");
+  const rendaStatsElement = document.querySelector("#renda-stats");
   const rawData = window.GEOGAME_DATA;
   const metroData = window.GEOGAME_METRO;
+  const rendaData = window.GEOGAME_RENDA;
 
   const locale = () => (state.lang === "ca" ? "ca-ES" : "en-GB");
 
@@ -141,6 +151,15 @@
         metroStatsElement.hidden = true;
       } else {
         metroStatsElement.textContent = `${formatCount(metroData.stations.length)} ${t("stations")} · ${formatCount(metroData.lines.length)} ${t("lines")}`;
+      }
+    }
+
+    if (rendaStatsElement) {
+      if (!rendaData || !Array.isArray(rendaData.sections) || rendaData.sections.length === 0) {
+        rendaStatsElement.hidden = true;
+      } else {
+        rendaStatsElement.textContent =
+          `${formatCount(rendaData.sections.length)} ${t("tagSections")} · ${rendaData.year}`;
       }
     }
   }

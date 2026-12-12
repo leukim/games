@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1324" />
+    <title>Renda: més o menys · Barcelona</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="stylesheet" href="game.css" />
+    <script src="../../renda.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="glow glow-c"></div><div class="bg-grid"></div></div>
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GeoGame">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#brandGradient)" /><path d="M10 20.5 16 13l6 7.5" fill="none" stroke="#0b1324" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /><defs><linearGradient id="brandGradient" x1="4" y1="2" x2="28" y2="30"><stop stop-color="#ff8a66" /><stop offset="1" stop-color="#f5c451" /></linearGradient></defs></svg></span>
+        <span class="brand-name">Geo<span>Game</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="../../index.html"><span aria-hidden="true">←</span><span data-i18n="allGames">Jocs</span></a>
+        <div class="lang-switch" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="ca">CA</button><button type="button" class="lang-btn" data-lang="en">EN</button></div>
+      </div>
+    </header>
+    <main class="site-main">
+      <section class="screen screen-start" id="screen-start">
+        <div class="start-hero">
+          <p class="eyebrow" data-i18n="eyebrow">Dades obertes · Barcelona</p>
+          <h1 class="display-title"><span data-i18n="titleMore">Més</span> <span class="display-accent" data-i18n="titleLess">o menys</span></h1>
+          <p class="tagline" data-i18n="tagline">Quina secció censal té més renda disponible?</p>
+          <p class="intro" data-i18n="intro">Comença amb una zona i endevina si la següent té una renda disponible per càpita més alta o més baixa. Encadena encerts fins que fallis.</p>
+          <button class="btn btn-primary" id="play-btn" type="button"><span data-i18n="play">Comença a jugar</span></button>
+          <dl class="stat-strip"><div class="stat"><dt data-i18n="statSections">Seccions</dt><dd id="stat-sections">—</dd></div><div class="stat"><dt data-i18n="statYear">Any</dt><dd id="stat-year">—</dd></div><div class="stat"><dt data-i18n="statRecord">Rècord</dt><dd id="stat-record">0</dd></div></dl>
+        </div>
+      </section>
+
+      <section class="screen screen-game" id="screen-game" hidden>
+        <div class="game-top">
+          <div class="round-meta"><span class="round-label" data-i18n="score">Encerts</span><span class="round-count"><strong id="score">0</strong></span></div>
+          <div class="scoreboard"><div class="score-item score-item-streak"><span class="score-label" data-i18n="streak">Ratxa</span><strong id="streak">0</strong></div></div>
+        </div>
+        <div class="question-wrap"><h2 class="question" id="game-question" data-i18n="question">La següent secció té la renda més alta o més baixa?</h2></div>
+        <div class="comparison">
+          <div class="map-panel">
+            <svg id="map" class="map-svg" role="img" aria-label="Mapa de les seccions censals de Barcelona" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="map-legend"><span><i class="legend-ref"></i><span data-i18n="legendRef">Referència</span></span><span><i class="legend-next"></i><span data-i18n="legendNext">Nova zona</span></span></div>
+          </div>
+          <div class="choice-panel">
+            <div class="reference-card"><span data-i18n="reference">Referència</span><strong id="reference-name">—</strong><b id="reference-income">—</b><small data-i18n="perPerson">renda per persona</small></div>
+            <div class="versus" aria-hidden="true">VS</div>
+            <div class="next-card"><span data-i18n="nextSection">Nova secció</span><strong id="next-name">—</strong><b id="next-income">?</b></div>
+            <div class="choices"><button class="choice-btn choice-higher" id="higher-btn" type="button"><span data-i18n="higher">Més alta</span><strong>↑</strong></button><button class="choice-btn choice-lower" id="lower-btn" type="button"><span data-i18n="lower">Més baixa</span><strong>↓</strong></button></div>
+          </div>
+        </div>
+        <div class="feedback" id="feedback" aria-live="polite" hidden><div class="feedback-inner"><div><span id="feedback-kicker"></span><p id="feedback-text"></p></div><button class="btn btn-next" id="next-btn" type="button"><span data-i18n="continue">Continua</span></button></div></div>
+      </section>
+
+      <section class="screen screen-results" id="screen-results" hidden>
+        <div class="results-card">
+          <p class="eyebrow" data-i18n="resultsEyebrow">Ratxa acabada</p><h2 class="results-title" id="results-title">—</h2><p class="results-message" id="results-message">—</p>
+          <dl class="result-stats"><div class="stat"><dt data-i18n="resultScore">Encerts</dt><dd id="result-score">0</dd></div><div class="stat"><dt data-i18n="resultRecord">Rècord</dt><dd id="result-record">0</dd></div></dl>
+          <div class="results-actions"><button class="btn btn-primary" id="replay-btn" type="button" data-i18n="replay">Torna a jugar</button><button class="btn btn-ghost" id="share-btn" type="button" data-i18n="share">Comparteix</button></div>
+          <p class="results-source" id="results-source">—</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><span class="footer-dot"></span><span data-i18n="footer">Fet a Barcelona · Dades obertes</span></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

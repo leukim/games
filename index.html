@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="home.css" />
     <script src="data.js" defer></script>
     <script src="metro.js" defer></script>
+    <script src="renda.js" defer></script>
     <script src="home.js" defer></script>
   </head>
   <body>
@@ -147,6 +148,32 @@
             <span class="game-card-tags">
               <span data-i18n="tagMetro">Xarxa de metro</span>
               <span data-i18n="tagMaxErrors">Màx. 5 errors</span>
+              <span data-i18n="tagRecord">Rècord local</span>
+            </span>
+            <span class="game-card-cta">
+              <span data-i18n="playGame">Juga-hi</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </a>
+
+          <a class="game-card is-income" href="games/renda-alta-baixa/index.html">
+            <span class="game-card-glow" aria-hidden="true"></span>
+            <span class="game-card-top">
+              <span class="game-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 19V9M10 19V5M16 19v-7M22 19H2M4 9l6-4 6 7 6-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="game-card-badge" data-i18n="available">Disponible</span>
+            </span>
+            <h3 class="game-card-title">Renda: més o menys</h3>
+            <p class="game-card-text" data-i18n="rendaDesc">
+              Compara la renda disponible de seccions censals de Barcelona i encadena encerts fins que fallis.
+            </p>
+            <span class="game-card-stats" id="renda-stats">—</span>
+            <span class="game-card-tags">
+              <span data-i18n="tagSections">Seccions censals</span>
+              <span data-i18n="tagStreak">Ratxa infinita</span>
               <span data-i18n="tagRecord">Rècord local</span>
             </span>
             <span class="game-card-cta">

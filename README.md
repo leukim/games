@@ -8,6 +8,8 @@ city's 73 neighbourhoods and 10 districts. Five rounds, three attempts per
 neighbourhood and more points the fewer attempts you need. The third is
 **Ruta Metro**: get an origin and destination metro station and name the stops
 along the way without making 5 mistakes.
+The fourth is **Renda: més o menys**: compare the disposable income of two
+Barcelona census sections and build an endless streak until you miss.
 
 ## Play it
 
