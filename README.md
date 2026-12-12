@@ -48,8 +48,8 @@ data.js                     Generated name/age/people data (shared)
 barris.js                   Generated neighbourhood/district map paths (shared)
 metro.js                    Generated metro lines, stations and edges (shared)
 data/noms_edat_freq.csv     Source dataset for Més Gran
-data/BarcelonaCiutat_Barris.json       Neighbourhood boundaries
-data/BarcelonaCiutat_Districtes.json   District boundaries
+data/barcelona/BarcelonaCiutat_Barris.json       Neighbourhood boundaries
+data/barcelona/BarcelonaCiutat_Districtes.json   District boundaries
 data/metro/                 Source datasets for Ruta Metro (TMB lines & stations)
 scripts/build-data.mjs      CSV → data.js generator
 scripts/build-barris.mjs    Boundary GeoJSON → barris.js generator
@@ -133,8 +133,8 @@ node scripts/build-data.mjs
 ```
 
 Source files for Troba el Barri:
-[`data/BarcelonaCiutat_Barris.json`](data/BarcelonaCiutat_Barris.json) and
-[`data/BarcelonaCiutat_Districtes.json`](data/BarcelonaCiutat_Districtes.json).
+[`data/barcelona/BarcelonaCiutat_Barris.json`](data/barcelona/BarcelonaCiutat_Barris.json) and
+[`data/barcelona/BarcelonaCiutat_Districtes.json`](data/barcelona/BarcelonaCiutat_Districtes.json).
 The geometries are ETRS89 / UTM zone 31N. They are kept in planar coordinates,
 flipped vertically for SVG and rounded to whole metres. Regenerate the map
 payload after changing either file:
