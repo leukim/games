@@ -2,7 +2,10 @@
 
 A tiny static collection of games built on Barcelona open data. The first one is
 **Més Gran**: two names appear; pick the one with the higher average age. Ten
-rounds, streaks, a personal record and a Catalan/English interface.
+rounds, streaks, a personal record and a Catalan/English interface. The second
+is **Troba el Barri**: we name a neighbourhood and you click it on a map of the
+city's 73 neighbourhoods and 10 districts. Five rounds, three attempts per
+neighbourhood and more points the fewer attempts you need.
 
 ## Play it
 
@@ -15,7 +18,8 @@ python3 -m http.server 8000
 ```
 
 The homepage links to each game. Més Gran lives at
-[`games/mes-gran/index.html`](games/mes-gran/index.html).
+[`games/mes-gran/index.html`](games/mes-gran/index.html) and Troba el Barri at
+[`games/troba-el-barri/index.html`](games/troba-el-barri/index.html).
 
 ## Project layout
 
@@ -29,9 +33,17 @@ games/
     index.html              Game markup
     game.css                Game-specific styles
     app.js                  Game logic, i18n, scoring, sharing and confetti
+  troba-el-barri/
+    index.html              Game markup
+    game.css                Map game styles
+    app.js                  Map rendering, game logic, i18n and scoring
 data.js                     Generated name/age/people data (shared)
-data/noms_edat_freq.csv     Source dataset
+barris.js                   Generated neighbourhood/district map paths (shared)
+data/noms_edat_freq.csv     Source dataset for Més Gran
+data/BarcelonaCiutat_Barris.json       Neighbourhood boundaries
+data/BarcelonaCiutat_Districtes.json   District boundaries
 scripts/build-data.mjs      CSV → data.js generator
+scripts/build-barris.mjs    Boundary GeoJSON → barris.js generator
 favicon.svg                 Site icon
 ```
 
@@ -47,7 +59,8 @@ favicon.svg                 Site icon
 
 Language choice is stored under the shared `geogame.lang` key, so it carries
 across the homepage and every game. Each game can keep its own storage keys for
-scores (Més Gran uses `mesgran.record`).
+scores (Més Gran uses `mesgran.record` and Troba el Barri uses
+`trobabarri.record`).
 
 ## How Més Gran works
 
@@ -59,9 +72,27 @@ scores (Més Gran uses `mesgran.record`).
 - Keyboard shortcuts: `1`/`2` (or `A`/`D`, or the arrow keys) pick a card,
   `Enter` advances. On the results screen, `R` replays.
 
+## How Troba el Barri works
+
+- The map is drawn from the official neighbourhood and district boundary files,
+  projected and stored as SVG paths in `barris.js`.
+- Each run samples 5 different neighbourhoods out of the 73 in the city.
+- The prompt names a neighbourhood; click its area on the map. District borders
+  are drawn with thicker golden lines as orientation.
+- Each neighbourhood allows 3 attempts. A wrong click stays red, shows the name
+  of the neighbourhood you picked on the map, and you can try again; a correct
+  answer is worth 3, 2 or 1 point depending on how many attempts you needed.
+- When the round ends, the correct neighbourhood turns green and the target
+  district is highlighted. The neighbourhood's name is shown on the map and the
+  feedback names its district.
+- The best score (out of 15) is stored in `localStorage` under
+  `trobabarri.record`.
+- Map areas are focusable: use `Tab`, then `Enter` or `Space` to pick one.
+  `Enter` advances after an answer and `R` replays on the results screen.
+
 ## Data
 
-Source file: [`data/noms_edat_freq.csv`](data/noms_edat_freq.csv).
+Source files for Més Gran: [`data/noms_edat_freq.csv`](data/noms_edat_freq.csv).
 
 - `NOM` is the name and `Valor` is the average age.
 - Some names appear twice because the source dataset splits rows by `SEXE`
@@ -77,7 +108,18 @@ after changing the CSV:
 node scripts/build-data.mjs
 ```
 
-The script has no external dependencies.
+Source files for Troba el Barri:
+[`data/BarcelonaCiutat_Barris.json`](data/BarcelonaCiutat_Barris.json) and
+[`data/BarcelonaCiutat_Districtes.json`](data/BarcelonaCiutat_Districtes.json).
+The geometries are ETRS89 / UTM zone 31N. They are kept in planar coordinates,
+flipped vertically for SVG and rounded to whole metres. Regenerate the map
+payload after changing either file:
+
+```bash
+node scripts/build-barris.mjs
+```
+
+Both scripts have no external dependencies.
 
 ## Notes
 

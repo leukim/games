@@ -20,8 +20,14 @@
       playGame: "Juga-hi",
       mesGranDesc:
         "Dos noms de Barcelona, una pregunta: quin té l'edat mitjana més alta? Deu rondes per demostrar el teu instint.",
+      trobaBarriDesc:
+        "Et diem el nom d'un barri i l'has de situar al mapa. Cinc rondes i tres intents per encertar-lo.",
+      barriStats: "73 barris · 10 districtes",
+      tagNeighbourhoods: "73 barris",
+      tagDistricts: "10 districtes",
       tagNames: "Noms i edats",
       tagRounds: "10 rondes",
+      barriRounds: "5 rondes",
       tagRecord: "Rècord local",
       soon: "Properament",
       soonTitle: "Més jocs aviat",
@@ -41,8 +47,14 @@
       playGame: "Play now",
       mesGranDesc:
         "Two Barcelona names, one question: which one has the higher average age? Ten rounds to prove your instinct.",
+      trobaBarriDesc:
+        "We name a Barcelona neighbourhood and you place it on the map. Five rounds and three attempts per neighbourhood.",
+      barriStats: "73 neighbourhoods · 10 districts",
+      tagNeighbourhoods: "73 neighbourhoods",
+      tagDistricts: "10 districts",
       tagNames: "Names & ages",
       tagRounds: "10 rounds",
+      barriRounds: "5 rounds",
       tagRecord: "Local record",
       soon: "Coming soon",
       soonTitle: "More games soon",

@@ -196,9 +196,37 @@
   transform: translateX(3px);
 }
 
+/* ---------- Map game card ---------- */
+
+.game-card.is-map .game-card-glow {
+  background: var(--teal);
+  opacity: 0.12;
+}
+
+.game-card.is-map:hover {
+  border-color: rgba(59, 216, 197, 0.5);
+  box-shadow: 0 30px 70px -38px rgba(59, 216, 197, 0.7);
+}
+
+.game-card.is-map:hover .game-card-glow {
+  opacity: 0.24;
+}
+
+.game-card.is-map .game-card-icon {
+  border-color: rgba(59, 216, 197, 0.3);
+  background: linear-gradient(140deg, rgba(59, 216, 197, 0.18), rgba(245, 196, 81, 0.08));
+  color: var(--teal);
+}
+
+.game-card.is-map .game-card-cta {
+  color: var(--teal);
+}
+
 /* ---------- Coming soon card ---------- */
 
 .game-card.is-soon {
+  grid-column: 1 / -1;
+  min-height: 0;
   border-style: dashed;
   background: rgba(255, 255, 255, 0.018);
   cursor: default;
